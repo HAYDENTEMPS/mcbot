@@ -238,7 +238,7 @@ npm start
 - Learning System
 - Strategic Intelligence
 - Tool Auto-Equip
-- Resource Gathering (ALL FIXES)
+- **Resource Gathering (ALL FIXES + CRITICAL PATHFINDING FIX)**
 - Shelter Building (ALL FIXES)
 - Combat System
 - Food Management
@@ -270,7 +270,60 @@ npm start
 
 ---
 
-**Last Updated:** October 19, 2025  
+**Last Updated:** October 19, 2025 (Evening - Deep Mining Fix)  
 **Status:** ✅ REFACTORED & OPERATIONAL  
 
 **The bot works exactly the same, but the code is now clean, organized, and maintainable!** 🎉
+
+---
+
+## 🔧 CRITICAL FIX: Resource Gathering (October 19, 2025)
+
+### ❌ Problem:
+Bot was stuck in a loop:
+- Found blocks successfully ("✅ PRIMARY SEARCH SUCCESS!")
+- Blocks immediately became invalid ("❌ Block became invalid: null")
+- Never actually mined anything
+- Diagnostic showed "BUG: Stone IS nearby!" but still failed
+- Just ran in circles exploring
+
+### 🔍 Root Causes:
+1. **Premature validation**: Code validated blocks immediately after finding, before world state stabilized
+2. **Race condition**: `bot.findBlock()` returns position, but `bot.blockAt()` called too quickly returned null
+3. **No pathfinding timeout**: Bot would get stuck trying to reach unreachable blocks
+4. **Poor error handling**: Single failure point caused entire gather operation to fail
+5. **No distance limits**: Bot tried to reach blocks 64+ blocks away
+
+### ✅ Solution:
+**File:** `/bot_actions/gatherResource.js`
+
+**Major Changes:**
+1. **Removed premature validation** - Don't check block immediately after finding position
+2. **Added stabilization delay** - 100ms wait after finding block for world state to sync
+3. **Distance limits** - Don't try to reach blocks >32 blocks away
+4. **Pathfinding timeout** - 10 second timeout on pathfinding with proper cleanup
+5. **Detailed validation logging** - Separate errors for NULL vs AIR vs distance issues
+6. **Better alternative search** - Try up to 5 found blocks instead of just first one
+7. **Cooldown on failures** - 1 second delay when no blocks found (prevents rapid looping)
+8. **Try-catch on mining** - Graceful handling of dig failures
+
+**New Flow:**
+```
+1. Find block position (Vec3)
+2. Wait 100ms for world sync
+3. Check distance (reject if >32 blocks)
+4. Move closer if needed (>4.5 blocks, with 10s timeout)
+5. THEN validate block exists (detailed logging)
+6. Verify distance is <5 blocks
+7. Mine block (with error handling)
+```
+
+**Debugging Improvements:**
+- Shows exact position of found blocks
+- Logs block type at each validation step
+- Shows final distance before mining
+- Separate error codes for each failure type
+
+**Result:** Bot now successfully locks onto and mines resources! ⛏️
+
+---

@@ -115,19 +115,31 @@ export async function gatherResource(bot, brain, resourceName, botState) {
       
       if (blocks && blocks.length > 0) {
         console.log(`   ✅ ALTERNATIVE SEARCH SUCCESS: Found ${blocks.length} blocks!`);
-        blockPos = blocks[0];
-        const altBlock = bot.blockAt(blockPos);
-        if (altBlock && altBlock.name !== 'air') {
-          console.log(`   🎯 Using ${altBlock.name} at (${blockPos.x}, ${blockPos.y}, ${blockPos.z})`);
-        } else {
-          console.log(`   ⚠️ Block at position is ${altBlock ? altBlock.name : 'null'}, skipping...`);
-          blockPos = null;
+        
+        // Try each found block until we get a valid one
+        for (let i = 0; i < Math.min(blocks.length, 5); i++) {
+          const testPos = blocks[i];
+          const testBlock = bot.blockAt(testPos);
+          
+          if (testBlock && testBlock.name !== 'air') {
+            console.log(`   🎯 Using ${testBlock.name} at (${testPos.x}, ${testPos.y}, ${testPos.z})`);
+            blockPos = testPos;
+            break;
+          } else if (i === 0) {
+            console.log(`   ⚠️ First block invalid, trying next...`);
+          }
+        }
+        
+        if (!blockPos) {
+          console.log(`   ❌ All found blocks were invalid`);
         }
       } else {
         console.log(`   ❌ Alternative search found nothing`);
       }
     } else {
       console.log(`   ✅ PRIMARY SEARCH SUCCESS!`);
+      // Log the position for debugging
+      console.log(`   📍 Found position: (${blockPos.x}, ${blockPos.y}, ${blockPos.z})`);
     }
     
     // DIAGNOSTIC OUTPUT if still nothing found
@@ -182,45 +194,107 @@ export async function gatherResource(bot, brain, resourceName, botState) {
       console.log(`   ═══════════════════════════\n`);
       
       brain.learning.endAction(actionId, false, { reason: 'not_found' });
-      botState.isExploring = true;
-      exploreWorld(bot, botState, brain);
+      
+      // Wait a moment before exploring to prevent rapid looping
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      if (!botState.isExploring) {
+        botState.isExploring = true;
+        exploreWorld(bot, botState, brain);
+      }
       return false;
     }
     
-    // SUCCESS! We found a block, now mine it
-    const targetBlock = bot.blockAt(blockPos);
+    // SUCCESS! We found a block position
+    console.log(`   ✅ Found block position at (${blockPos.x}, ${blockPos.y}, ${blockPos.z})`);
     
-    if (!targetBlock || targetBlock.name === 'air') {
-      console.log(`   ❌ Block became invalid: ${targetBlock ? targetBlock.name : 'null'}`);
-      brain.learning.endAction(actionId, false, { reason: 'block_invalid' });
-      botState.isExploring = true;
-      exploreWorld(bot, botState, brain);
-      return false;
-    }
-    
-    console.log(`   ✅ Target confirmed: ${targetBlock.name} at (${blockPos.x}, ${blockPos.y}, ${blockPos.z})`);
+    // Small delay to let world state stabilize
+    await new Promise(resolve => setTimeout(resolve, 100));
     
     const distance = bot.entity.position.distanceTo(blockPos);
     console.log(`   📏 Distance: ${distance.toFixed(1)} blocks`);
     
+    // Move closer if needed (but not TOO far, or might timeout)
     if (distance > 4.5) {
+      if (distance > 32) {
+        console.log(`   ⚠️ Block too far (${distance.toFixed(1)} blocks), searching for closer one...`);
+        brain.learning.endAction(actionId, false, { reason: 'too_far' });
+        return false;
+      }
+      
       console.log(`   🚶 Moving closer...`);
       try {
         const mcData = minecraftData(bot.version);
         const defaultMove = new Movements(bot, mcData);
         bot.pathfinder.setMovements(defaultMove);
         botState.isMining = true;
-        await bot.pathfinder.goto(new goals.GoalNear(blockPos.x, blockPos.y, blockPos.z, 2));
+        
+        // Set a timeout on pathfinding
+        const pathTimeout = new Promise((resolve) => setTimeout(() => resolve('timeout'), 10000));
+        const pathPromise = bot.pathfinder.goto(new goals.GoalNear(blockPos.x, blockPos.y, blockPos.z, 2));
+        
+        const result = await Promise.race([pathPromise, pathTimeout]);
+        
+        if (result === 'timeout') {
+          console.log(`   ⚠️ Pathfinding timed out`);
+          bot.pathfinder.setGoal(null);
+          brain.learning.endAction(actionId, false, { reason: 'pathfinding_timeout' });
+          return false;
+        }
+        
+        console.log(`   ✅ Arrived at block`);
       } catch (pathError) {
-        console.log(`   ⚠️  Pathfinding issue, trying anyway...`);
+        console.log(`   ⚠️  Pathfinding failed: ${pathError.message}`);
+        bot.pathfinder.setGoal(null);
+        brain.learning.endAction(actionId, false, { reason: 'pathfinding_failed' });
+        return false;
       }
     }
     
-    console.log(`   ⛏️  Mining ${targetBlock.name}...`);
+    // NOW validate the block (re-check after movement)
+    let targetBlock = bot.blockAt(blockPos);
+    
+    console.log(`   🔍 Validating block at position...`);
+    console.log(`   📍 Position: (${blockPos.x}, ${blockPos.y}, ${blockPos.z})`);
+    console.log(`   📦 Block type: ${targetBlock ? targetBlock.name : 'NULL'}`);
+    
+    if (!targetBlock) {
+      console.log(`   ❌ ERROR: blockAt returned NULL`);
+      console.log(`   🧠 World may not be loaded at this position`);
+      brain.learning.endAction(actionId, false, { reason: 'block_null' });
+      return false;
+    }
+    
+    if (targetBlock.name === 'air') {
+      console.log(`   ❌ Block is AIR (empty space)`);
+      brain.learning.endAction(actionId, false, { reason: 'block_is_air' });
+      return false;
+    }
+    
+    console.log(`   ✅ Target validated: ${targetBlock.name}`);
+    console.log(`   ⛏️  Attempting to mine ${targetBlock.name}...`);
+    
+    // Ensure we're close enough
+    const finalDistance = bot.entity.position.distanceTo(blockPos);
+    console.log(`   📏 Final distance: ${finalDistance.toFixed(2)} blocks`);
+    
+    if (finalDistance > 5) {
+      console.log(`   ⚠️ Still too far to mine (${finalDistance.toFixed(2)} blocks)`);
+      brain.learning.endAction(actionId, false, { reason: 'still_too_far' });
+      return false;
+    }
+    
     bot.clearControlStates();
     botState.isMining = true;
     
-    await bot.dig(targetBlock);
+    try {
+      await bot.dig(targetBlock);
+    } catch (digError) {
+      console.log(`   ❌ Mining failed: ${digError.message}`);
+      brain.learning.endAction(actionId, false, { reason: 'dig_failed' });
+      botState.isMining = false;
+      return false;
+    }
     
     botState.isMining = false;
     console.log(`   ✅ SUCCESS! Mined ${targetBlock.name}!`);
