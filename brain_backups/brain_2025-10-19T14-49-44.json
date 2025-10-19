@@ -1,0 +1,631 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "botName": "CheggBot",
+    "created": "2025-10-19T11:42:22.260Z",
+    "lastUpdated": "2025-10-19T14:49:44.569Z",
+    "totalPlaytime": 0,
+    "worldName": null
+  },
+  "goals": {
+    "main": "diamond_gear",
+    "current": null,
+    "subGoals": [],
+    "history": [
+      {
+        "milestone": "wooden_tools_crafted",
+        "name": "Wooden Tools",
+        "completedAt": "2025-10-19T13:31:26.566Z"
+      }
+    ],
+    "strategy": null
+  },
+  "tasks": {
+    "queue": [],
+    "inProgress": null,
+    "completed": [],
+    "failed": [],
+    "nextTaskId": 1
+  },
+  "progress": {
+    "milestones": {
+      "shelter_built": false,
+      "bed_placed": false,
+      "spawn_point_set": false,
+      "chest_storage_established": false,
+      "lighting_coverage_complete": false,
+      "wooden_tools_crafted": true,
+      "stone_tools_crafted": false,
+      "iron_tools_crafted": false,
+      "diamond_pickaxe_obtained": false,
+      "diamond_sword_crafted": false,
+      "diamond_armor_complete": false,
+      "nether_entered": false,
+      "blaze_rods_collected": false,
+      "ender_pearls_collected": false,
+      "eyes_of_ender_crafted": false,
+      "stronghold_located": false,
+      "end_portal_activated": false,
+      "ender_dragon_defeated": false
+    },
+    "percentages": {
+      "wooden_age": 0,
+      "stone_age": 0,
+      "iron_age": 0,
+      "diamond_age": 0,
+      "nether_age": 0,
+      "end_age": 0
+    },
+    "diamonds": 0,
+    "currentTool": "wooden_pickaxe",
+    "currentArmor": []
+  },
+  "environment": {
+    "baseCoordinates": null,
+    "baseLayout": {},
+    "spawnPoint": null,
+    "knownLocations": [],
+    "knownDangerZones": [],
+    "exploredChunks": [],
+    "lastPosition": {
+      "x": -227,
+      "y": 79,
+      "z": 366,
+      "dimension": "overworld"
+    }
+  },
+  "inventory": {
+    "current": {
+      "stick": 6,
+      "crafting_table": 1,
+      "oak_planks": 1,
+      "cooked_beef": 30,
+      "wooden_pickaxe": 1,
+      "oak_log": 28
+    },
+    "capacity": 36,
+    "usedSlots": 6,
+    "lastUpdated": null
+  },
+  "chests": {
+    "index": [],
+    "totalChests": 0,
+    "totalCapacity": 0,
+    "usedCapacity": 0
+  },
+  "lighting": {
+    "torches": [],
+    "coverage": [],
+    "darkSpots": [],
+    "safeRadius": 0,
+    "lastScan": null
+  },
+  "survival": {
+    "health": 20,
+    "food": 10,
+    "armor": 0,
+    "xp": 0,
+    "foodStock": 30,
+    "lastDeath": {
+      "timestamp": "2025-10-19T13:29:26.261Z",
+      "cause": "unknown",
+      "location": {
+        "x": -72,
+        "y": 64,
+        "z": 21,
+        "dimension": "overworld"
+      },
+      "inventoryLost": {},
+      "context": {
+        "health": 3,
+        "food": 15,
+        "tool": "hand"
+      },
+      "deathNumber": 1
+    },
+    "deathCount": 1,
+    "survivalTime": 0
+  },
+  "reinforcementLearning": {
+    "skills": {
+      "gathering_logs": {
+        "attempts": 116,
+        "successes": 0,
+        "failures": 116,
+        "successRate": 0,
+        "averageTime": 0.019663793103448256,
+        "totalTime": 2.2809999999999975,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": 0.001,
+        "worstTime": 0.141,
+        "lastAttempt": {
+          "timestamp": "2025-10-19T14:49:41.605Z",
+          "success": false,
+          "duration": 0.012,
+          "data": {
+            "reason": "block_invalid"
+          }
+        },
+        "improvements": [
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:42:29.299Z",
+            "value": 0.01,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:42:34.305Z",
+            "value": 0.006,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:42:39.315Z",
+            "value": 0.006,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:42:44.317Z",
+            "value": 0.006,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:43:19.398Z",
+            "value": 0.006,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:43:44.488Z",
+            "value": 0.005,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:29:21.304Z",
+            "value": 0.005,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:29:26.300Z",
+            "value": 0.001,
+            "message": "New best time: 0.0s"
+          }
+        ]
+      },
+      "mining_stone": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "mining_iron": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "mining_diamonds": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "crafting_tools": {
+        "attempts": 8,
+        "successes": 3,
+        "failures": 5,
+        "successRate": 37.5,
+        "averageTime": 0.8109999999999999,
+        "totalTime": 6.4879999999999995,
+        "resourcesGained": 3,
+        "resourcesUsed": 0,
+        "efficiency": 0.375,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": 0.001,
+        "worstTime": 5.991,
+        "lastAttempt": {
+          "timestamp": "2025-10-19T13:31:21.830Z",
+          "success": true,
+          "duration": 0.265,
+          "data": {
+            "resourcesGained": 1
+          }
+        },
+        "improvements": [
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:30:46.518Z",
+            "value": 0.003,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:30:51.533Z",
+            "value": 0.002,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:30:56.541Z",
+            "value": 0.001,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:31:01.546Z",
+            "value": 0.001,
+            "message": "New best time: 0.0s"
+          },
+          {
+            "type": "success_milestone",
+            "timestamp": "2025-10-19T13:31:06.660Z",
+            "value": 20,
+            "message": "Reached 20% success rate"
+          },
+          {
+            "type": "success_milestone",
+            "timestamp": "2025-10-19T13:31:16.679Z",
+            "value": 20,
+            "message": "Reached 20% success rate"
+          },
+          {
+            "type": "success_milestone",
+            "timestamp": "2025-10-19T13:31:17.549Z",
+            "value": 20,
+            "message": "Reached 20% success rate"
+          },
+          {
+            "type": "success_milestone",
+            "timestamp": "2025-10-19T13:31:21.830Z",
+            "value": 30,
+            "message": "Reached 30% success rate"
+          }
+        ]
+      },
+      "building_shelter": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "placing_torches": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "fighting_zombies": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "fighting_skeletons": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "fighting_creepers": {
+        "attempts": 3,
+        "successes": 0,
+        "failures": 3,
+        "successRate": 0,
+        "averageTime": 0.5076666666666666,
+        "totalTime": 1.523,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": 0.502,
+        "worstTime": 0.515,
+        "lastAttempt": {
+          "timestamp": "2025-10-19T13:29:26.172Z",
+          "success": false,
+          "duration": 0.502,
+          "data": {
+            "reason": "low_health_retreat",
+            "damageTaken": 0
+          }
+        },
+        "improvements": [
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:29:24.152Z",
+            "value": 0.515,
+            "message": "New best time: 0.5s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:29:25.168Z",
+            "value": 0.506,
+            "message": "New best time: 0.5s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:29:26.172Z",
+            "value": 0.502,
+            "message": "New best time: 0.5s"
+          }
+        ]
+      },
+      "fighting_spiders": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "managing_inventory": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "cooking_food": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "exploring_caves": {
+        "attempts": 76,
+        "successes": 0,
+        "failures": 49,
+        "successRate": 0,
+        "averageTime": 19.61399999999999,
+        "totalTime": 1471.0499999999993,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": 30.004,
+        "worstTime": 30.071,
+        "lastAttempt": {
+          "timestamp": "2025-10-19T14:49:41.618Z",
+          "success": false,
+          "duration": 30.028,
+          "data": {
+            "reason": "timeout"
+          }
+        },
+        "improvements": [
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:43:04.324Z",
+            "value": 30.019,
+            "message": "New best time: 30.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:43:14.321Z",
+            "value": 30.004,
+            "message": "New best time: 30.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:43:24.335Z",
+            "value": 30.004,
+            "message": "New best time: 30.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T11:43:44.352Z",
+            "value": 30.004,
+            "message": "New best time: 30.0s"
+          },
+          {
+            "type": "best_time",
+            "timestamp": "2025-10-19T13:33:04.567Z",
+            "value": 30.004,
+            "message": "New best time: 30.0s"
+          }
+        ]
+      },
+      "navigating_safely": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "returning_to_base": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "smelting_ore": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      },
+      "hunting_animals": {
+        "attempts": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": 0,
+        "averageTime": 0,
+        "totalTime": 0,
+        "resourcesGained": 0,
+        "resourcesUsed": 0,
+        "efficiency": 0,
+        "damageTaken": 0,
+        "damageAvoided": 0,
+        "bestTime": null,
+        "worstTime": null,
+        "lastAttempt": null,
+        "improvements": []
+      }
+    },
+    "globalStats": {
+      "totalActions": 203,
+      "totalSuccesses": 3,
+      "totalFailures": 173,
+      "averageSuccessRate": 1.4851485148514851
+    }
+  },
+  "sessions": {
+    "current": {
+      "startTime": "2025-10-19T11:42:22.261Z",
+      "endTime": null,
+      "duration": 0,
+      "achievements": []
+    },
+    "history": []
+  }
+}
